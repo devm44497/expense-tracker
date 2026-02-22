@@ -6,7 +6,7 @@ export const addExpense = async (req: AuthRequest, res: Response): Promise<any> 
     try {
         const { text, amount } = req.body;
         const userId = req.user._id;
-
+        console.log("Request body:", req.body);
         const newExpense = new ExpenseModel({
             userId,
             text,
