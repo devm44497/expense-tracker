@@ -28,9 +28,9 @@ const login = async (req: Request, res:Response) => {
     if (!user){
         return res.status(400).json({ message : "User does not exist", succes : false})
     }
-    const ispassequal = bcrypt.compare(password, user.password);
+    const ispassequal = await bcrypt.compare(password, user.password);
     if(!ispassequal){
-        return res.status(400).json({ message : "Credentials not matched.... try again", succes : false})
+        return res.status(400).json({ message : "Credentials not matched.... try again", success : false})
     }
     if (!process.env.JWT_SECRET) {
         throw new Error("JWT_SECRET is not defined");
